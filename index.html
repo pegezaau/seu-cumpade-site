@@ -151,6 +151,8 @@ footer{border-top:1px solid #3a2c10;margin-top:64px}
 <div id="sheet"><div id="panel"><div class="in">
 <h3>Seu pedido</h3><div id="lines"></div>
 <input id="cname" placeholder="Seu nome">
+<label class="f" for="cendereco">Endereço de entrega</label>
+<input id="cendereco" placeholder="Rua, número, bairro e referência" autocomplete="street-address">
 <label class="f">Forma de pagamento</label>
 <div class="pay" id="pay"><button type="button" data-pay="Pix">Pix</button><button type="button" data-pay="Cartão">Cartão</button><button type="button" data-pay="Dinheiro">Dinheiro</button></div>
 <input id="troco" inputmode="decimal" placeholder="Troco para quanto? Ex.: R$ 100,00">
@@ -231,6 +233,8 @@ document.getElementById("close").onclick = () => document.getElementById("sheet"
 document.getElementById("send").onclick = () => {
   const [n, t] = totals(); if (!n) return;
   const name = document.getElementById("cname").value.trim();
+  const endereco = document.getElementById("cendereco").value.trim();
+  if (!endereco) { alert("Preencha o endereço de entrega"); document.getElementById("cendereco").focus(); return; }
   const obs = document.getElementById("cobs").value.trim();
   let msg = "Olá, Seu Cumpade! Quero fazer um pedido:\n\n";
   cart.forEach(v => { msg += `• ${v.qty}x ${v.name} - ${fmt(v.qty * v.price)}\n`; });
@@ -244,6 +248,7 @@ document.getElementById("send").onclick = () => {
     }
   }
   if (name) msg += `\nNome: ${name}`;
+  msg += `\nEndereço de entrega: ${endereco}`;
   if (obs) msg += `\nObservações: ${obs}`;
   window.open("https://wa.me/" + WHATSAPP_RESTAURANTE + "?text=" + encodeURIComponent(msg), "_blank");
 };
